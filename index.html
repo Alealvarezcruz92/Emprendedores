@@ -53,13 +53,6 @@ button:disabled{opacity:.6;cursor:wait}
     <input id="negocio" name="negocio" type="text" required>
     <label class="q" for="telefono">WhatsApp de contacto</label>
     <input id="telefono" name="telefono" type="tel" required placeholder="300 000 0000">
-    <label class="q" for="municipio">Municipio</label>
-    <select id="municipio" name="municipio" required>
-      <option value="">Elige una opción</option>
-      <option>Puerto Tejada</option><option>Corinto</option><option>Cali</option><option>Chocó</option><option>Otro</option>
-    </select>
-    <label class="q" for="zona">Barrio o corregimiento</label>
-    <input id="zona" name="zona" type="text">
     <label class="q" for="tipo_negocio">Tipo de negocio</label>
     <select id="tipo_negocio" name="tipo_negocio" required>
       <option value="">Elige una opción</option>
@@ -103,6 +96,13 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="">Elige una opción</option>
       <option>Buena</option><option>Regular</option><option>Mala</option>
     </select>
+    <p class="q">¿Desde qué dispositivo tomarás la sesión?</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="dispositivo_sesion" value="Celular propio" required><span>Celular propio</span></label>
+      <label class="opt"><input type="radio" name="dispositivo_sesion" value="Celular de alguien más" required><span>Celular de alguien más</span></label>
+      <label class="opt"><input type="radio" name="dispositivo_sesion" value="Computador" required><span>Computador</span></label>
+      <label class="opt"><input type="radio" name="dispositivo_sesion" value="Tablet" required><span>Tablet</span></label>
+    </div>
     <p class="q">¿Tienes WhatsApp Business instalado?</p>
     <div class="opts">
       <label class="opt"><input type="radio" name="wa_business" value="Sí" required><span>Sí</span></label>
@@ -115,12 +115,6 @@ button:disabled{opacity:.6;cursor:wait}
     <h2>3. ¿Qué tanto manejas cada herramienta?</h2>
     <p class="hint">Elige la opción que mejor te describe en cada caso. No hay respuestas buenas ni malas.</p>
     <div id="escalas"></div>
-  </section>
-
-  <section>
-    <h2>4. ¿Qué quieres aprender primero?</h2>
-    <p class="hint">Elige hasta 3.</p>
-    <div class="opts" id="aprender"></div>
   </section>
 
   <section>
@@ -140,14 +134,6 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVwjvjC0FszxME
 
 const SCALE = [[0,'No lo conozco'],[1,'Lo he visto'],[2,'Lo uso a veces'],[3,'Lo domino']];
 const DONDE = ['WhatsApp','Facebook','Instagram','Marketplace','Grupos de compra y venta','En persona o en mi local','Otro'];
-const APRENDER = [
-  'Catálogo y respuestas rápidas en WhatsApp',
-  'Etiquetas y seguimiento a clientes',
-  'Publicar en Marketplace y grupos',
-  'Qué publicar en Facebook e Instagram',
-  'Usar IA para escribir mensajes y descripciones',
-  'Usar IA para ideas de contenido'
-];
 const BLOCKS = [
   {title:'WhatsApp Business', items:[
     ['wa_1','Sé la diferencia entre WhatsApp normal y WhatsApp Business'],
@@ -173,21 +159,11 @@ const BLOCKS = [
 const form = document.getElementById('f');
 document.getElementById('donde').innerHTML = DONDE.map(d =>
   `<label class="opt"><input type="checkbox" name="donde_vende" value="${d}"><span>${d}</span></label>`).join('');
-document.getElementById('aprender').innerHTML = APRENDER.map(a =>
-  `<label class="opt"><input type="checkbox" name="aprender" value="${a}"><span>${a}</span></label>`).join('');
 document.getElementById('escalas').innerHTML = BLOCKS.map(b =>
   `<h3>${b.title}</h3>` + b.items.map(([id,label]) =>
     `<fieldset class="item"><legend>${label}</legend><div class="scale">` +
     SCALE.map(([v,t]) => `<label><input type="radio" name="${id}" value="${v}" required><span>${t}</span></label>`).join('') +
     `</div></fieldset>`).join('')).join('');
-
-// Máximo 3 en "¿Qué quieres aprender primero?"
-form.addEventListener('change', e => {
-  if (e.target.name === 'aprender') {
-    const marcados = form.querySelectorAll('input[name="aprender"]:checked');
-    if (marcados.length > 3) { e.target.checked = false; alert('Elige hasta 3 opciones.'); }
-  }
-});
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
