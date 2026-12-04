@@ -60,11 +60,6 @@ button:disabled{opacity:.6;cursor:wait}
       <option>Productos del campo</option><option>Artesanías</option><option>Servicios</option>
       <option>Tecnología y accesorios</option><option>Otro</option>
     </select>
-    <label class="q" for="tiempo_vendiendo">¿Cuánto tiempo llevas vendiendo?</label>
-    <select id="tiempo_vendiendo" name="tiempo_vendiendo" required>
-      <option value="">Elige una opción</option>
-      <option>Menos de 1 año</option><option>De 1 a 3 años</option><option>Más de 3 años</option>
-    </select>
   </section>
 
   <section>
@@ -73,11 +68,6 @@ button:disabled{opacity:.6;cursor:wait}
     <textarea id="que_vende" name="que_vende" required></textarea>
     <p class="q">¿Dónde vendes? <span class="hint">(marca todas las que uses)</span></p>
     <div class="opts" id="donde"></div>
-    <label class="q" for="plataforma_principal">¿Por dónde vendes más?</label>
-    <select id="plataforma_principal" name="plataforma_principal" required>
-      <option value="">Elige una opción</option>
-      <option>WhatsApp</option><option>Facebook</option><option>Instagram</option><option>Marketplace</option><option>En persona</option>
-    </select>
     <label class="q" for="dolor">¿Cuál es tu mayor dolor hoy?</label>
     <select id="dolor" name="dolor" required>
       <option value="">Elige una opción</option>
@@ -89,8 +79,6 @@ button:disabled{opacity:.6;cursor:wait}
       <option>No tengo tiempo para publicar y atender</option>
       <option>Otro</option>
     </select>
-    <label class="q" for="dolor_detalle">Cuéntanos un poco más (opcional)</label>
-    <textarea id="dolor_detalle" name="dolor_detalle"></textarea>
     <label class="q" for="conectividad">¿Qué tan buena es la señal donde trabajas?</label>
     <select id="conectividad" name="conectividad" required>
       <option value="">Elige una opción</option>
@@ -136,24 +124,14 @@ const SCALE = [[0,'No lo conozco'],[1,'Lo he visto'],[2,'Lo uso a veces'],[3,'Lo
 const DONDE = ['WhatsApp','Facebook','Instagram','Marketplace','Grupos de compra y venta','En persona o en mi local','Otro'];
 const BLOCKS = [
   {title:'WhatsApp Business', items:[
-    ['wa_1','Sé la diferencia entre WhatsApp normal y WhatsApp Business'],
     ['wa_2','Crear un catálogo con fotos y precios'],
-    ['wa_3','Crear respuestas rápidas (atajos)'],
-    ['wa_4','Organizar clientes con etiquetas'],
-    ['wa_5','Usar estados y listas de difusión sin hacer spam'],
     ['wa_6','Hacer seguimiento a un cliente después de la compra']]},
   {title:'Facebook e Instagram', items:[
     ['fb_1','Crear una página de Facebook o cuenta profesional de Instagram'],
-    ['fb_2','Publicar un producto en Marketplace'],
-    ['fb_3','Publicar en grupos de compra y venta respetando sus reglas'],
-    ['fb_4','Planear qué publicar y con qué frecuencia'],
-    ['fb_5','Usar palabras clave en mis publicaciones para que me encuentren']]},
+    ['fb_2','Publicar un producto en Marketplace']]},
   {title:'Inteligencia artificial', items:[
     ['ia_1','Usar una herramienta de IA (ChatGPT, Gemini, Claude)'],
-    ['ia_2','Escribir descripciones de producto con IA'],
-    ['ia_3','Redactar mensajes de atención o de cobro con IA'],
-    ['ia_4','Generar ideas de contenido para redes con IA'],
-    ['ia_5','Saber qué datos no debo pegar en una IA']]}
+    ['ia_3','Redactar mensajes de atención o de cobro con IA']]}
 ];
 
 const form = document.getElementById('f');
